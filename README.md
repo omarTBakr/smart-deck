@@ -1,6 +1,8 @@
 # Nokia Deck
 
-Turns an Android phone into a stream deck for a GNOME laptop: tap a button on the phone and the app, website, folder, media or volume action happens on the laptop.
+Turn your old Android phone into a smart deck for your Linux laptop: launch apps, open sites and control media with one tap.
+
+It works over USB or Wi-Fi, each phone has its own buttons, and nothing leaves your network. Made for GNOME. Not affiliated with Nokia; any phone with Android 8 or newer works.
 
 ## Install
 
@@ -58,3 +60,7 @@ Requests are signed, so other devices cannot press buttons, but the traffic is n
 - Settings are in `~/.config/nokia-deck/`; each phone has a folder in `layouts/`, where `layout.backup.json` is the version before the last change.
 - Needs the system `/usr/bin/python3` with GTK 4, `adb`, `wpctl` and `qrencode`. Without the app, the USB phone falls back to Chrome. `nokia-deck install-app` makes the connected phone the USB one; to change it, edit `serial` in `phone.json`.
 - Logs: `journalctl --user -u nokia-deck`. Tests: `tests/run.sh`. Design: `software_engineering/`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The app includes [ZXing](https://github.com/zxing/zxing) (Apache 2.0) to read QR codes.
