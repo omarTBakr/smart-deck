@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nokia Deck editor</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/common.css">
+<link rel="stylesheet" href="/edit.css">
+</head>
+<body>
+<aside id="library">
+  <h1>Nokia Deck</h1>
+  <form id="add-link"><label for="link">Website, file or folder</label>
+    <div class="line"><input id="link" placeholder="https://… or /home/…" autocomplete="off"><button>Add</button></div></form>
+  <h2>Controls</h2><div id="controls"></div>
+  <h2>Apps</h2><input id="search" type="search" placeholder="Search apps" autocomplete="off"><div id="apps"></div>
+</aside>
+<main>
+  <div id="phonebar"><label for="phone">Phone</label><select id="phone"></select>
+    <button id="rename">Rename</button><button id="copy">Copy buttons from…</button>
+    <button id="again">Pair again</button><button id="forget" class="danger">Remove</button>
+    <button id="add-phone">Add phone</button></div>
+  <div id="tabs"></div>
+  <div id="grid"></div>
+  <p id="status" role="status">Loading…</p>
+</main>
+<aside id="inspector"><p class="hint">Drag an app onto the grid, or click it to fill the next free slot. Click a button to change it.</p></aside>
+<dialog id="pairing">
+  <h2 id="pair-title">Add a phone</h2>
+  <p class="hint">The phone must be on this laptop's hotspot or the same network.</p>
+  <div class="codes">
+    <figure id="install"><figcaption>1. Install the app</figcaption><img id="install-qr" alt="QR code to download the app"><a id="install-link"></a></figure>
+    <figure><figcaption>2. Scan this in the app</figcaption><img id="pair-qr" alt="QR code to pair"><span id="left"></span></figure>
+  </div>
+  <div class="line"><button id="new-code">New code</button><button id="close-pairing">Close</button></div>
+</dialog>
+<dialog id="ask">
+  <form method="dialog"><p id="ask-text"></p><input id="ask-input" maxlength="40"><select id="ask-select"></select>
+  <div class="line"><button value="ok" id="ask-ok">OK</button><button value="">Cancel</button></div></form>
+</dialog>
+<script src="/common.js"></script>
+<script src="/edit.js"></script>
+</body>
+</html>

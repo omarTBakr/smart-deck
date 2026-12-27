@@ -1,0 +1,9 @@
+@startuml
+title Epic: use the deck on any Android phone
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+rectangle "**Install and pair**\nAs the user I want an app I can install on another phone\nso that any spare phone can be a deck.\n--\n* installs from a QR code, no USB debugging\n* a pairing code works once, for 2 minutes\n* the app always asks before it pairs" as A
+rectangle "**One layout per phone**\nAs the user I want different buttons on each phone\nso that each can have its own job.\n--\n* a new phone starts with a copy of the first phone's buttons\n* a removed phone is refused at once" as B
+A -[hidden]- B
+@enduml

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+software_engineering/.tools/
+android/.tools/
+dist/

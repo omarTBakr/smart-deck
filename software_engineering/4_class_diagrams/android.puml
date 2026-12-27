@@ -1,0 +1,49 @@
+@startuml
+title Android app
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+package "Android app" {
+  class MainActivity {
+    -showStart()
+    -showDeck()
+    -confirm(code)
+    -back()
+  }
+  class Bundled <<WebViewClient>>
+  class Bridge <<JavaScript interface>> {
+    +request(id, method, path, body)
+    +forget()
+  }
+  class ScanActivity
+  class QrDecoder {
+    {static} +decode(luma, width, height)
+  }
+  class "Pairing.java" as JPairing {
+    {static} +parse(text)
+    +finish(client)
+  }
+  class DeckClient {
+    +paired()
+    +request(method, path, text)
+    +send(url, method, body, headers)
+    +save()
+    +forget()
+  }
+  class Signer {
+    {static} +mac(key, parts)
+    {static} +request(key, method, path, stamp, nonce, body)
+  }
+}
+MainActivity *-- Bundled
+MainActivity *-- Bridge
+MainActivity --> DeckClient
+MainActivity ..> ScanActivity : starts
+MainActivity ..> JPairing
+ScanActivity ..> QrDecoder
+ScanActivity ..> JPairing : parse
+JPairing ..> DeckClient
+JPairing ..> Signer
+DeckClient ..> Signer
+Bridge ..> DeckClient
+@enduml

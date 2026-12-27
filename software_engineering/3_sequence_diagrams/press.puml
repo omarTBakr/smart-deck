@@ -1,0 +1,28 @@
+@startuml
+title Press a button
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+actor User
+participant "deck.js" as D
+participant "Api, or DeckClient\nin the app" as A
+participant Handler as H
+participant Verifier as V
+participant Deck as K
+participant actions as X
+User -> D : tap
+D -> A : POST /api/press {id, press}
+A -> A : sign (HMAC-SHA256)
+A -> H : over USB, else Wi-Fi
+H -> H : check Host and Origin
+H -> V : check signature, time, nonce
+alt refused
+  H --> D : 401 / 403
+else accepted
+  H -> K : press(phone, id, press)
+  K -> K : skip if this press was already handled
+  K -> X : perform(button)
+  X -> X : app / link: systemd-run --scope\nmedia: MPRIS, volume: wpctl
+  H --> D : 200, or 422 with a reason
+end
+D --> User : green or red tile
+@enduml

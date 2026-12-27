@@ -1,0 +1,26 @@
+@startuml
+title Layout layer
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Store {
+  +layout
+  +rev
+  +get()
+  +save(raw, base_rev, from_phone)
+  +find(button_id)
+}
+class LayoutError
+class Conflict
+class Button <<dict>> {
+  id
+  type
+  target
+  label
+  color
+  icon
+}
+Store o-- Button
+Store ..> LayoutError
+Store ..> Conflict
+@enduml

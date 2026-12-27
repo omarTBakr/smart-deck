@@ -1,0 +1,24 @@
+@startuml
+title Edit the layout
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+actor User
+participant "Editor or phone" as E
+participant Handler as H
+participant Store as S
+participant "Other device" as O
+User -> E : add, move, remove, restyle
+E -> H : PUT /api/layout {rev, pages}
+H -> S : save(layout, rev, from_phone)\n(this phone's own store)
+alt rev is old
+  S --> E : 409, reload the current layout
+else invalid, or a new link from the phone
+  S --> E : 422 with a reason
+else
+  S -> S : back up, write atomically, rev + 1
+  S --> E : new rev
+end
+O -> H : GET /api/state (every 2 s)
+H --> O : new rev
+O -> H : GET /api/layout
+@enduml

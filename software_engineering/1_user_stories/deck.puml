@@ -1,0 +1,11 @@
+@startuml
+title Epic: control the laptop from the phone
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+rectangle "**Launch**\nAs the laptop's user I want to tap a button on the phone\nso that an app, website or folder opens at once.\n--\n* the tile turns green when it opened, red with a reason when not\n* opened apps stay open when the deck service restarts" as A
+rectangle "**Media and volume**\nAs the laptop's user I want playback and volume buttons\nso that I need not leave what I am doing.\n--\n* the playing player is preferred over a paused one\n* volume never goes above 100%" as B
+rectangle "**Plug and go**\nAs the laptop's user I want the deck to appear when I plug the phone in\nso that there is nothing to start.\n--\n* the app opens by itself on the first phone\n* the screen stays on while on USB\n* unplugged, the deck uses Wi-Fi when the firewall allows port 8770" as C
+A -[hidden]- B
+B -[hidden]- C
+@enduml

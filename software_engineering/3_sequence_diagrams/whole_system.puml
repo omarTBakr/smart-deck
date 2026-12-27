@@ -1,0 +1,30 @@
+@startuml
+title Whole system
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+actor User
+participant systemd as Y
+participant "Laptop service" as S
+participant "Phone app" as P
+participant "Laptop editor" as E
+participant "GNOME desktop" as G
+Y -> S : start at login
+User -> E : Add phone
+E -> S : new pairing code
+User -> P : scan the QR code
+P -> S : pair
+User -> S : plug in the first phone (optional)
+S -> P : tunnel, open the app
+P -> S : state, its own layout, icons
+S --> P : buttons
+User -> P : tap
+P -> S : signed press
+S -> G : launch, open, media or volume
+S --> P : result
+User -> E : nokia-deck edit
+E -> S : save layout
+P -> S : poll state
+S --> P : new layout
+User -> S : unplug
+P -> S : same requests over Wi-Fi
+@enduml

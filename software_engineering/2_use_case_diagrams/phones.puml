@@ -1,0 +1,26 @@
+@startuml
+title Managing phones
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+actor User
+rectangle "Editor" {
+  usecase "Add phone (QR code)" as A
+  usecase "Pair again" as B
+  usecase "Rename" as C
+  usecase "Copy buttons between phones" as D
+  usecase "Remove (ends access)" as E
+}
+rectangle "Phone app" {
+  usecase "Scan code" as F
+  usecase "Unpair" as G
+}
+User --> A
+User --> B
+User --> C
+User --> D
+User --> E
+User --> F
+User --> G
+A ..> F : <<include>>
+@enduml

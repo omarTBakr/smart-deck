@@ -1,0 +1,9 @@
+@startuml
+title Epic: customize the buttons
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+rectangle "**On the laptop**\nAs the user I want an editor with my installed apps\nso that I can arrange pages, labels, icons and colours.\n--\n* changes save by themselves\n* the phone shows them within about 2 seconds" as A
+rectangle "**On the phone**\nAs the user I want to hold a button to edit\nso that I can add, move or remove without the laptop.\n--\n* websites and folders can be moved, but only the laptop adds them\n* a clash with a laptop edit is reported, nothing is overwritten" as B
+A -[hidden]- B
+@enduml

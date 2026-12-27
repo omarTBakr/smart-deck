@@ -1,0 +1,20 @@
+@startuml
+title Web layer
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Api {
+  +via
+  +lan
+  +sign(method, path, body)
+  +request(method, path, data)
+  +state()
+  +icon(id)
+}
+class "deck.js" as deckjs <<page>>
+class "edit.js" as editjs <<page>>
+class "sw.js" as sw <<service worker>>
+deckjs --> Api
+editjs --> Api
+deckjs ..> sw : registers
+@enduml

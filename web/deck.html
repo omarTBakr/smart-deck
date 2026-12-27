@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>Nokia Deck</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/common.css">
+<link rel="stylesheet" href="/deck.css">
+</head>
+<body>
+<header><span id="page"></span><span id="link"></span><button id="unpair" hidden>Unpair</button><button id="done" hidden>Done</button></header>
+<main id="grid"></main>
+<nav id="dots"></nav>
+<section id="picker" hidden>
+  <div class="bar"><input id="search" type="search" placeholder="Search apps" autocomplete="off"><button id="close">Cancel</button></div>
+  <div id="results"></div>
+</section>
+<div id="toast" role="status"></div>
+<div id="dimmer" hidden></div>
+<script src="/common.js"></script>
+<script src="/deck.js"></script>
+</body>
+</html>

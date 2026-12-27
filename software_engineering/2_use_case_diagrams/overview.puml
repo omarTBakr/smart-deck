@@ -1,0 +1,23 @@
+@startuml
+title Nokia Deck: overview
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+actor User
+rectangle "Nokia Deck" {
+  usecase "Press a button" as P
+  usecase "Edit on the phone" as EP
+  usecase "Edit on the laptop" as EL
+  usecase "Connect the phone" as C
+  usecase "Install or remove" as I
+  usecase "Manage phones" as M
+}
+User --> P
+User --> EP
+User --> EL
+User --> C
+User --> I
+User --> M
+P --> (GNOME desktop)
+C --> (Android over adb)
+@enduml

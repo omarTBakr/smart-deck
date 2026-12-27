@@ -1,0 +1,30 @@
+@startuml
+title Server layer
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Server
+class Handler {
+  +handle_request()
+  -allowed()
+  -static(path)
+  -api(path, client, body)
+  -editor_api(path, body)
+  -pair(body)
+}
+class Deck {
+  +presses
+  +last_seen
+  +addresses()
+  +seen(phone_id)
+  +press(phone_id, button_id, press_id)
+}
+class Verifier {
+  -nonces
+  +check(client, method, path, stamp, nonce, sig, body)
+}
+Server *-- Deck
+Server ..> Handler : creates
+Handler --> Deck
+Deck *-- Verifier
+@enduml

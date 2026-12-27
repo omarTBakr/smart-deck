@@ -1,0 +1,27 @@
+@startuml
+title Connect over USB
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+participant "Phone (phone.py)" as P
+participant adb
+participant "App, or Chrome" as C
+participant Server as S
+loop every 3 seconds
+  P -> adb : get-state
+end
+P -> adb : reverse tcp:8770
+P -> adb : stay awake on USB (old value saved once)
+P -> S : has the page been seen lately?
+opt page not open
+  P -> adb : wake, dismiss swipe lock
+  alt app installed
+    P -> C : start the app (paired with a QR code or nokia-deck pair-usb)
+  else fallback
+    P -> C : close old deck tabs
+    P -> C : open localhost:8770/#k=<key>
+    C -> C : store key, clear it from the address
+  end
+end
+C -> S : GET /api/state (signed)
+S --> C : revision, build, Wi-Fi addresses
+@enduml

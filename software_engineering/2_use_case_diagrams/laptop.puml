@@ -1,0 +1,31 @@
+@startuml
+title Laptop: editor and command line
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+actor User
+rectangle "Editor" {
+  usecase "Place apps, controls, links" as A
+  usecase "Change label, icon, colour" as B
+  usecase "Manage pages" as C
+  usecase "Test a button" as D
+}
+rectangle "nokia-deck command" {
+  usecase "edit" as E
+  usecase "status" as F
+  usecase "install / uninstall" as G
+  usecase "reset-pairing" as H
+  usecase "pair, phones, remove-phone" as K
+  usecase "build-app, install-app, pair-usb" as L
+}
+User --> A
+User --> B
+User --> C
+User --> D
+User --> E
+User --> F
+User --> G
+User --> H
+User --> K
+User --> L
+@enduml

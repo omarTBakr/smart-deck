@@ -1,0 +1,29 @@
+@startuml
+title Pair a new phone with a QR code
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+actor User
+participant "Editor" as E
+participant "Pairing (phones.py)" as P
+participant "MainActivity / ScanActivity" as M
+participant "Pairing.java" as J
+User -> E : Add phone
+E -> P : POST /api/phones/pair
+P -> P : random secret, valid 2 minutes, one use
+P --> E : link and QR codes (install, pair)
+User -> M : scan the code
+M -> User : Pair with this laptop?
+User -> M : Pair
+M -> J : finish()
+J -> P : POST /api/pair {code, nonce, name, proof}
+note right : the secret itself is never sent
+alt wrong, used or expired
+  P --> J : 403 with a reason
+else
+  P -> P : key = HMAC(secret, both nonces)\nsave phone, copy the first phone's layout
+  P --> J : id, nonce, proof
+  J -> J : check proof, derive the same key, save it
+  E -> P : GET /api/pair (every second)
+  P --> E : paired
+end
+@enduml

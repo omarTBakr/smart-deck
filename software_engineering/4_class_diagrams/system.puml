@@ -1,0 +1,30 @@
+@startuml
+title System layer
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Apps {
+  +list()
+  +info(desktop_id)
+  +icon(desktop_id)
+}
+class actions <<module>> {
+  +perform(button, apps)
+  +media(what)
+  +run(command)
+}
+class ActionError
+class Phone {
+  +choose()
+  +connected()
+  +tunnel()
+  +keep_awake()
+  +restore()
+  +has_app()
+  +send_pairing(link)
+  +open_deck()
+  +watch(stop)
+}
+actions ..> Apps
+actions ..> ActionError
+@enduml

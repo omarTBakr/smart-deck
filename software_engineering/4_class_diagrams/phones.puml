@@ -1,0 +1,23 @@
+@startuml
+title Phones layer
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Phones {
+  +get(client)
+  +list()
+  +store(phone_id)
+  +add(name, key)
+  +rename(phone_id, name)
+  +remove(phone_id)
+  +copy(source, target)
+}
+class Pairing {
+  +start(addresses, port, phone_id)
+  +status(code_id)
+  +finish(code_id, nonce, name, proof)
+}
+class PairingError
+Pairing --> Phones
+Pairing ..> PairingError
+@enduml

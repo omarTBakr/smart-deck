@@ -1,0 +1,23 @@
+@startuml
+title Phone page
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+left to right direction
+actor User
+rectangle "Phone page" {
+  usecase "Press a button" as P
+  usecase "Change page (swipe)" as S
+  usecase "Edit mode (hold)" as E
+  usecase "Add app or control" as A
+  usecase "Move" as M
+  usecase "Remove" as R
+  usecase "Sign request" as G
+}
+User --> P
+User --> S
+User --> E
+A ..> E : <<extend>>
+M ..> E : <<extend>>
+R ..> E : <<extend>>
+P ..> G : <<include>>
+@enduml

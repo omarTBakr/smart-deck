@@ -1,0 +1,163 @@
+@startuml
+title Whole system
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+hide empty members
+class Server
+class Handler {
+  +handle_request()
+  -allowed()
+  -static(path)
+  -api(path, client, body)
+  -editor_api(path, body)
+  -pair(body)
+}
+class Deck {
+  +presses
+  +last_seen
+  +addresses()
+  +press(phone_id, button_id, press_id)
+}
+class Verifier {
+  -nonces
+  +check(client, method, path, stamp, nonce, sig, body)
+}
+Server *-- Deck
+Server ..> Handler : creates
+Handler --> Deck
+Deck *-- Verifier
+class Store {
+  +layout
+  +rev
+  +get()
+  +save(raw, base_rev, from_phone)
+  +find(button_id)
+}
+class LayoutError
+class Conflict
+class Button <<dict>> {
+  id
+  type
+  target
+  label
+  color
+  icon
+}
+Store o-- Button
+Store ..> LayoutError
+Store ..> Conflict
+class Apps {
+  +list()
+  +info(desktop_id)
+  +icon(desktop_id)
+}
+class actions <<module>> {
+  +perform(button, apps)
+  +media(what)
+  +run(command)
+}
+class ActionError
+class Phone {
+  +choose()
+  +connected()
+  +tunnel()
+  +keep_awake()
+  +restore()
+  +has_app()
+  +send_pairing(link)
+  +open_deck()
+  +watch(stop)
+}
+actions ..> Apps
+actions ..> ActionError
+class Api {
+  +via
+  +lan
+  +sign(method, path, body)
+  +request(method, path, data)
+  +state()
+  +icon(id)
+}
+class "deck.js" as deckjs <<page>>
+class "edit.js" as editjs <<page>>
+class "sw.js" as sw <<service worker>>
+deckjs --> Api
+editjs --> Api
+deckjs ..> sw : registers
+class cli <<module>>
+class Phones {
+  +get(client)
+  +list()
+  +store(phone_id)
+  +add(name, key)
+  +rename(phone_id, name)
+  +remove(phone_id)
+  +copy(source, target)
+}
+class Pairing {
+  +start(addresses, port, phone_id)
+  +status(code_id)
+  +finish(code_id, nonce, name, proof)
+}
+class PairingError
+Pairing --> Phones
+Pairing ..> PairingError
+package "Android app" {
+  class MainActivity {
+    -showStart()
+    -showDeck()
+    -confirm(code)
+    -back()
+  }
+  class Bundled <<WebViewClient>>
+  class Bridge <<JavaScript interface>> {
+    +request(id, method, path, body)
+    +forget()
+  }
+  class ScanActivity
+  class QrDecoder {
+    {static} +decode(luma, width, height)
+  }
+  class "Pairing.java" as JPairing {
+    {static} +parse(text)
+    +finish(client)
+  }
+  class DeckClient {
+    +paired()
+    +request(method, path, text)
+    +send(url, method, body, headers)
+    +save()
+    +forget()
+  }
+  class Signer {
+    {static} +mac(key, parts)
+    {static} +request(key, method, path, stamp, nonce, body)
+  }
+}
+MainActivity *-- Bundled
+MainActivity *-- Bridge
+MainActivity --> DeckClient
+MainActivity ..> ScanActivity : starts
+MainActivity ..> JPairing
+ScanActivity ..> QrDecoder
+ScanActivity ..> JPairing : parse
+JPairing ..> DeckClient
+JPairing ..> Signer
+DeckClient ..> Signer
+Bridge ..> DeckClient
+Deck --> Phones
+Deck *-- Pairing
+Phones o-- Store : one per phone
+Verifier --> Phones : keys
+Phone --> Phones
+DeckClient ..> Handler : signed HTTP
+JPairing ..> Handler : POST /api/pair
+Api ..> Bridge : inside the app
+Deck --> Apps
+Deck ..> actions
+Phone --> Deck : last_seen
+Api ..> Handler : signed HTTP
+cli ..> Phone
+cli ..> Phones
+cli ..> Handler : signed HTTP
+@enduml
