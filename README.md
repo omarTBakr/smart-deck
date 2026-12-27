@@ -8,9 +8,11 @@ It works over USB or Wi-Fi, each phone has its own buttons, and nothing leaves y
 
 Needs Fedora or another Linux with GNOME, and `adb`, `qrencode`, GTK 4 for Python and `wpctl`.
 
-    bin/nokia-deck build-app      # the Android app
+    bin/nokia-deck build-app      # the Android app, or download it (see below)
     bin/nokia-deck install        # the laptop service, started at every login
     nokia-deck pair               # then scan the two codes with the phone
+
+To skip building, download `nokia-deck.apk` from the [latest release](https://github.com/omarTBakr/smart-deck/releases/latest) into a `dist/` folder here; the pairing page then offers it to your phone.
 
 For a phone on USB with USB debugging on, `nokia-deck install-app` and `nokia-deck pair-usb` do it over the cable.
 
